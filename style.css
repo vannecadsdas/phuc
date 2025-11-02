@@ -1,0 +1,926 @@
+/* style.css - Professional CSS với Material Icons và hiệu ứng đẹp */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200');
+
+:root {
+  --primary: #10b981;
+  --primary-dark: #059669;
+  --primary-light: #34d399;
+  --secondary: #3b82f6;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --success: #22c55e;
+  --dark: #0f172a;
+  --dark-light: #1e293b;
+  --darker: #020617;
+  --text: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --border: #334155;
+  --shadow: rgba(0, 0, 0, 0.25);
+  --gradient: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
+  --glass: rgba(30, 41, 59, 0.8);
+  --glass-light: rgba(30, 41, 59, 0.6);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Material Icons */
+.material-icons {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+  vertical-align: middle;
+}
+
+.material-icons.md-16 { font-size: 16px; }
+.material-icons.md-18 { font-size: 18px; }
+.material-icons.md-20 { font-size: 20px; }
+.material-icons.md-24 { font-size: 24px; }
+.material-icons.md-32 { font-size: 32px; }
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--dark-light);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-light);
+}
+
+/* Input styles với hiệu ứng */
+.input {
+  background: var(--glass);
+  border: 2px solid var(--border);
+  padding: 12px 16px;
+  border-radius: 12px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 4px var(--shadow);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1), 0 4px 12px rgba(0, 0, 0, 0.3);
+  transform: translateY(-1px);
+}
+
+.input:hover {
+  border-color: #475569;
+}
+
+.input::placeholder {
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+/* Button styles với animation */
+.btn {
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  font-size: 14px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 6px -1px var(--shadow);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  transition: left 0.5s ease;
+}
+
+.btn:hover::before {
+  left: 100%;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 15px -3px var(--shadow);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px -1px var(--shadow);
+}
+
+.btn.bg-emerald-500 {
+  background: var(--gradient);
+  color: white;
+}
+
+.btn.bg-emerald-500:hover {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, #2563eb 100%);
+  box-shadow: 0 8px 20px -3px rgba(16, 185, 129, 0.3);
+}
+
+.btn.bg-rose-600 {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: white;
+}
+
+.btn.bg-rose-600:hover {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  box-shadow: 0 8px 20px -3px rgba(239, 68, 68, 0.3);
+}
+
+.btn.bg-slate-700 {
+  background: linear-gradient(135deg, #475569 0%, #334155 100%);
+  color: var(--text);
+}
+
+.btn.bg-slate-700:hover {
+  background: linear-gradient(135deg, #334155 0%, #1e293b 100%);
+}
+
+/* Profile Dropdown - Professional */
+#profileDropdown {
+  position: relative;
+  z-index: 1000;
+}
+
+.profile-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--glass);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(10px);
+  min-width: 140px;
+}
+
+.profile-btn:hover {
+  background: var(--dark-light);
+  border-color: var(--primary);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.profile-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.profile-info {
+  flex: 1;
+  text-align: left;
+}
+
+.profile-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.profile-role {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.profile-chevron {
+  transition: transform 0.3s ease;
+  color: var(--text-secondary);
+}
+
+#profileDropdown:hover .profile-chevron {
+  transform: rotate(180deg);
+}
+
+#profileMenu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 320px;
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  z-index: 1001;
+  animation: dropdownSlideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+@keyframes dropdownSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.profile-header {
+  padding: 20px;
+  background: linear-gradient(135deg, var(--dark-light) 0%, rgba(30, 41, 59, 0.9) 100%);
+  border-bottom: 1px solid var(--border);
+}
+
+.user-main-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.user-avatar-large {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 18px;
+  border: 3px solid rgba(255, 255, 255, 0.2);
+}
+
+.user-details {
+  flex: 1;
+}
+
+.user-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.user-role {
+  font-size: 12px;
+  color: var(--primary-light);
+  font-weight: 600;
+}
+
+.user-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.meta-item .material-icons {
+  font-size: 14px;
+  color: var(--primary);
+}
+
+.profile-actions {
+  padding: 8px;
+}
+
+.profile-action-btn {
+  width: 100%;
+  padding: 12px 16px;
+  background: none;
+  border: none;
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+}
+
+.profile-action-btn:hover {
+  background: var(--dark-light);
+  transform: translateX(4px);
+}
+
+.profile-action-btn.login-btn {
+  color: var(--primary-light);
+}
+
+.profile-action-btn.login-btn:hover {
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.profile-action-btn.logout-btn {
+  color: var(--danger);
+}
+
+.profile-action-btn.logout-btn:hover {
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.action-icon {
+  width: 20px;
+  text-align: center;
+}
+
+/* Grid container với hiệu ứng */
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(9, 60px);
+  grid-auto-rows: 60px;
+  gap: 10px;
+  justify-content: center;
+  padding: 20px 0;
+  animation: slideInUp 0.6s ease;
+}
+
+/* Cell styles với animation */
+.cell {
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 12px;
+  user-select: none;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 6px -1px var(--shadow);
+  border: 2px solid transparent;
+  overflow: hidden;
+}
+
+.cell::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.cell:hover::before {
+  opacity: 1;
+}
+
+.cell:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 20px -3px var(--shadow);
+  border-color: rgba(255,255,255,0.1);
+}
+
+.cell:active {
+  transform: translateY(-1px) scale(1.02);
+}
+
+/* Cell background colors với gradient */
+.bg-Trống {
+  background: linear-gradient(135deg, #475569 0%, #64748b 100%);
+  color: var(--text);
+}
+
+.bg-Chưa-chiếu {
+  background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
+  color: #052e16;
+  font-weight: 800;
+}
+
+.bg-Đang-chiếu {
+  background: linear-gradient(135deg, #eab308 0%, #facc15 100%);
+  color: #422006;
+  font-weight: 800;
+}
+
+.bg-Đã-chiếu {
+  background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+  color: var(--text);
+  font-weight: 800;
+}
+
+.cell .meta {
+  font-size: 9px;
+  color: rgba(255,255,255,0.9);
+  margin-top: 2px;
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+/* Road cell với pattern đẹp hơn */
+.road-cell {
+  background: repeating-linear-gradient(45deg, #1e293b, #1e293b 8px, #0f172a 8px, #0f172a 16px);
+  color: #94a3b8;
+  opacity: 0.8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  border-radius: 12px;
+  border: 2px dashed #334155;
+  cursor: not-allowed;
+}
+
+.road-cell:hover {
+  transform: none !important;
+  animation: roadPulse 2s infinite;
+}
+
+@keyframes roadPulse {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 0.6; }
+}
+
+/* Modal styles với backdrop blur */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2, 6, 23, 0.8);
+  z-index: 1002;
+  backdrop-filter: blur(8px);
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-card {
+  background: linear-gradient(135deg, var(--dark-light) 0%, #1e293b 100%);
+  padding: 24px;
+  border-radius: 16px;
+  width: 440px;
+  max-width: 90vw;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(20px);
+  animation: modalSlideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.modal-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--gradient);
+}
+
+/* Header styles */
+header {
+  background: linear-gradient(135deg, var(--dark-light) 0%, #1e293b 100%);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 4px 12px var(--shadow);
+  backdrop-filter: blur(10px);
+  animation: slideDown 0.5s ease;
+  z-index: 999;
+  position: relative;
+}
+
+/* Dashboard stats với glow effect */
+#dashboard {
+  animation: fadeIn 0.8s ease;
+}
+
+#dashboard > div {
+  background: linear-gradient(135deg, var(--dark-light) 0%, rgba(30, 41, 59, 0.8) 100%);
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+#dashboard > div::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+  transition: left 0.6s ease;
+}
+
+#dashboard > div:hover::before {
+  left: 100%;
+}
+
+#dashboard > div:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -3px var(--shadow);
+  border-color: var(--primary);
+}
+
+/* Customer summary table */
+#customerSummary {
+  animation: slideInRight 0.6s ease;
+}
+
+#customerSummary table {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px var(--shadow);
+}
+
+#customerSummary thead {
+  background: linear-gradient(135deg, var(--dark-light) 0%, #334155 100%);
+}
+
+#customerSummary th {
+  padding: 12px 8px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 11px;
+}
+
+#customerSummary tbody tr {
+  transition: all 0.3s ease;
+  background: rgba(30, 41, 59, 0.5);
+}
+
+#customerSummary tbody tr:nth-child(even) {
+  background: rgba(30, 41, 59, 0.3);
+}
+
+#customerSummary tbody tr:hover {
+  background: rgba(16, 185, 129, 0.1);
+  transform: translateX(5px);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Toast notifications */
+#toasts {
+  z-index: 1003;
+}
+
+.toast {
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  animation: toastSlideIn 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 300px;
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.toast.success {
+  border-left: 4px solid var(--success);
+}
+
+.toast.error {
+  border-left: 4px solid var(--danger);
+}
+
+.toast.info {
+  border-left: 4px solid var(--primary);
+}
+
+.toast.warning {
+  border-left: 4px solid var(--warning);
+}
+
+/* Loading spinner */
+.loading-spinner {
+  width: 24px;
+  height: 24px;
+  border: 3px solid rgba(255,255,255,0.1);
+  border-top: 3px solid var(--primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Legend styles */
+.legend-item {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  cursor: default;
+}
+
+.legend-item:hover {
+  background: rgba(255,255,255,0.05);
+  transform: translateX(5px);
+}
+
+.swatch {
+  width: 20px;
+  height: 16px;
+  border-radius: 6px;
+  display: inline-block;
+  box-shadow: 0 2px 4px var(--shadow);
+  transition: transform 0.3s ease;
+}
+
+.legend-item:hover .swatch {
+  transform: scale(1.2);
+}
+
+.small-swatch {
+  width: 24px;
+  height: 16px;
+  border-radius: 4px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .grid-container {
+    grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
+    gap: 8px;
+    padding: 16px;
+  }
+  
+  .cell {
+    width: 50px;
+    height: 50px;
+    font-size: 10px;
+  }
+  
+  .modal-card {
+    width: 95%;
+    margin: 20px;
+  }
+  
+  #statsPanel {
+    width: 100%;
+  }
+  
+  #profileMenu {
+    width: 280px;
+    right: -10px;
+  }
+  
+  .profile-name {
+    display: none;
+  }
+  
+  .profile-role {
+    display: none;
+  }
+  
+  .profile-btn {
+    min-width: auto;
+    padding: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .grid-container {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  
+  .btn {
+    padding: 10px 16px;
+    font-size: 12px;
+  }
+  
+  .input {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+}
+
+/* Utility classes */
+.text-gradient {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glass-effect {
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+}
+
+.shadow-glow {
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+}
+
+/* Focus styles for accessibility */
+*:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Selection styles */
+::selection {
+  background: rgba(16, 185, 129, 0.3);
+  color: var(--text);
+}
+
+/* Print styles */
+@media print {
+  .btn, .modal, #profileDropdown {
+    display: none !important;
+  }
+  
+  body {
+    background: white;
+    color: black;
+  }
+}
+/* Thêm vào cuối file style.css */
+
+/* Animation for spinning icon */
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Smooth transitions for irradiating panel */
+#irradiatingPanel {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.irradiating-item {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.irradiating-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -3px rgba(0, 0, 0, 0.3);
+}
+
+/* Ensure proper z-index for modal */
+.modal {
+  z-index: 1002;
+}
+
+/* Loading states */
+.btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.btn:disabled:hover {
+  transform: none !important;
+}

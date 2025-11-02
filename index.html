@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ICT Warehouse</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-slate-950 text-slate-100 font-inter">
+  <div id="loading" class="fixed inset-0 flex items-center justify-center bg-black/50 z-50 hidden">
+    <div class="flex items-center gap-3 p-4 bg-slate-900 rounded-md">
+      <div class="loading-spinner"></div>
+      <span>Đang tải dữ liệu...</span>
+    </div>
+  </div>
+
+  <div id="app" class="min-h-screen flex flex-col">
+    <header class="flex items-center justify-between px-4 py-3 bg-slate-900 border-b border-slate-800">
+      <div class="flex items-center gap-4">
+        <h2 class="text-lg font-bold text-emerald-400 flex items-center gap-2">
+          <span class="material-icons">inventory</span>
+          ICT WAREHOUSE
+        </h2>
+        <div class="flex items-center gap-2">
+          <label class="text-sm text-slate-300 flex items-center gap-1">
+            <span class="material-icons md-18">floor</span>
+            Tầng
+          </label>
+          <select id="floorSelect" class="input text-sm"></select>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <!-- Profile Dropdown -->
+        <div class="relative" id="profileDropdown">
+          <button id="profileBtn" class="profile-btn">
+            <div class="profile-avatar">
+              <span id="profileInitial">👤</span>
+            </div>
+            <div class="profile-info">
+              <div class="profile-name" id="profileName">Khách</div>
+              <div class="profile-role" id="profileRole">Chế độ xem</div>
+            </div>
+            <span class="material-icons profile-chevron">expand_more</span>
+          </button>
+          
+          <!-- Dropdown Menu -->
+          <div id="profileMenu" class="hidden">
+            <div class="profile-header">
+              <div class="user-main-info">
+                <div class="user-avatar-large">
+                  <span id="menuUserInitial">K</span>
+                </div>
+                <div class="user-details">
+                  <div class="user-name" id="menuUserName">Khách</div>
+                  <div class="user-role" id="menuUserRole">Chế độ xem</div>
+                </div>
+              </div>
+              <div class="user-meta">
+                <div class="meta-item">
+                  <span class="material-icons">schedule</span>
+                  <span id="menuUserShift">-</span>
+                </div>
+                <div class="meta-item">
+                  <span class="material-icons">email</span>
+                  <span id="menuUserEmail">-</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="profile-actions">
+              <div id="loginMenu">
+                <button id="loginMenuBtn" class="profile-action-btn login-btn">
+                  <span class="material-icons action-icon">login</span>
+                  <span>Đăng nhập hệ thống</span>
+                </button>
+              </div>
+              
+              <div id="userMenu" class="hidden">
+                <button id="logoutMenuBtn" class="profile-action-btn logout-btn">
+                  <span class="material-icons action-icon">logout</span>
+                  <span>Đăng xuất</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex flex-row min-h-[calc(100vh-60px)]">
+      <section id="layoutSection" class="flex-1 p-4 overflow-auto border-r border-slate-800">
+        <div class="mb-3 flex items-center justify-between">
+          <div id="gridInfo" class="text-sm text-slate-400 flex items-center gap-2">
+            <span class="material-icons md-18">info</span>
+            <span id="gridInfoText">Tầng 1 — 9×16. Trống:0 • Chưa chiếu:0 • Đã chiếu:0 • User: Khách</span>
+          </div>
+          <div id="legend" class="flex gap-3 text-xs">
+            <div class="legend-item"><span class="swatch bg-Trống"></span> Trống</div>
+            <div class="legend-item"><span class="swatch bg-Chưa-chiếu"></span> Trong kho</div>
+            <div class="legend-item"><span class="swatch bg-Đang-chiếu"></span> Đang chiếu</div>
+            <div class="legend-item"><span class="swatch bg-Đã-chiếu"></span> Đã chiếu</div>
+            <div class="legend-item"><span class="swatch road-cell small-swatch"></span> Đường xe</div>
+          </div>
+        </div>
+        <div id="grid" class="grid-container mx-auto"></div>
+      </section>
+
+      <aside id="statsPanel" class="w-[400px] bg-slate-900 border-l border-slate-800 p-3 overflow-auto">
+        <section id="dashboard" class="text-sm grid grid-cols-2 md:grid-cols-2 gap-2 mb-4">
+          <div class="bg-slate-800 p-3 rounded-lg">
+            <div class="text-xs text-slate-400 flex items-center gap-1">
+              <span class="material-icons md-16">check_box_outline_blank</span>
+              Trống
+            </div>
+            <div id="statEmpty" class="text-lg font-bold">0</div>
+          </div>
+          <div class="bg-slate-800 p-3 rounded-lg">
+            <div class="text-xs text-slate-400 flex items-center gap-1">
+              <span class="material-icons md-16">inventory_2</span>
+              Trong kho
+            </div>
+            <div id="statStored" class="text-lg font-bold text-emerald-400">0</div>
+          </div>
+          <div class="bg-slate-800 p-3 rounded-lg">
+            <div class="text-xs text-slate-400 flex items-center gap-1">
+              <span class="material-icons md-16">radio_button_checked</span>
+              Đang chiếu
+            </div>
+            <div id="statIrr" class="text-lg font-bold text-yellow-400">0</div>
+          </div>
+          <div class="bg-slate-800 p-3 rounded-lg">
+            <div class="text-xs text-slate-400 flex items-center gap-1">
+              <span class="material-icons md-16">check_circle</span>
+              Đã chiếu
+            </div>
+            <div id="statDone" class="text-lg font-bold text-blue-400">0</div>
+          </div>
+        </section>
+
+        <section id="irradiatingPanel"></section>
+
+        <section id="customerSummary" class="text-sm mt-4">
+          <h3 class="font-semibold text-emerald-400 mb-2 flex items-center gap-2">
+            <span class="material-icons">analytics</span>
+            Thống kê khách hàng
+          </h3>
+          <table class="w-full text-xs border-collapse">
+            <thead class="text-slate-400 border-b border-slate-700">
+              <tr>
+                <th class="text-left py-1 pl-4">Mã hàng</th>
+                <th class="text-right py-1">Tổng</th>
+                <th class="text-right py-1">Chưa chiếu</th>
+                <th class="text-right py-1">Đang chiếu</th>
+                <th class="text-right py-1">Đã chiếu</th>
+                <th class="text-right py-1">Chênh</th>
+              </tr>
+            </thead>
+            <tbody id="customerSummaryBody" class="divide-y divide-slate-800"></tbody>
+          </table>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <div id="modal" class="modal hidden"><div class="modal-card"></div></div>
+
+  <div id="toasts" class="fixed right-4 bottom-4 space-y-2 z-50"></div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
